@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette extracted directly from NISI (Nakshatra IT Solutions India) logo */
+  --color-nisi-navy: #0c3246;
+  --color-nisi-navy-deep: #082434;
+  --color-nisi-navy-mid: #13445e;
+  --color-nisi-blue: #0098d6;
+  --color-nisi-blue-hover: #007fb4;
+  --color-nisi-blue-soft: #e6f5fc;
+  --color-nisi-green: #6cac44;
+  --color-nisi-green-text: #3e6f1f;
+  --color-nisi-green-soft: #eef6e8;
+  --color-nisi-gold: #fcbe12;
+  --color-nisi-gold-text: #865e00;
+  --color-nisi-gold-soft: #fef7e0;
+  --color-nisi-red: #de1e26;
+  --color-nisi-red-text: #a6141a;
+  --color-nisi-red-soft: #fce8e9;
+
+  /* Neutrals tinted subtly cool to harmonize with #0c3246 */
+  --color-canvas: #f4f7f9;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #edf2f6;
+  --color-border-hairline: #d6e0e7;
+  --color-border-strong: #bac9d4;
+  --color-ink-primary: #0c3246;
+  --color-ink-secondary: #3f5868;
+  --color-ink-muted: #647a89;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    outline-color: var(--color-nisi-blue);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-nisi-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for split panes & sidebar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(12, 50, 70, 0.18);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 50, 70, 0.32);
+}
+
+.nisi-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
